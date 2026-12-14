@@ -15,6 +15,24 @@ public enum Direction {
         };
     }
 
+    public Direction turnClockwise() {
+        return switch(this) {
+            case E -> N;
+            case S -> E;
+            case W -> S;
+            case N -> W;
+        };
+    }
+
+    public Position nextPos(Position pos) {
+        return switch (this) {
+            case E -> new Position(pos.x() + 1, pos.y());
+            case S -> new Position(pos.x(), pos.y() + 1);
+            case W -> new Position(pos.x() - 1, pos.y());
+            case N -> new Position(pos.x(), pos.y() - 1);
+        };
+    }
+
     public int nextI(int i) {
         return nextI(i, 1);
     }
@@ -41,5 +59,15 @@ public enum Direction {
 
     public Position nextP(Position p) {
         return new Position(nextJ(p.x()), nextI(p.y()));
+    }
+
+    public static Direction fromUpDownNotation(Character ch) {
+        return switch (ch) {
+            case 'D' -> S;
+            case 'U' -> N;
+            case 'L' -> W;
+            case 'R' -> E;
+            default -> throw new IllegalStateException("Unexpected value: " + ch);
+        };
     }
 }
